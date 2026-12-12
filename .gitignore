@@ -1,0 +1,7 @@
+.DS_Store
+*.bak
+*.bak[0-9]*
+*.bak.*
+audio/_candidates/
+audio/_generated_backup/
+audio/_new/

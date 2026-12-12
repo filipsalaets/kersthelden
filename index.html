@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="nl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Kersthelden 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Mountains+of+Christmas:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Kersthelden · 3D-versie</div>
+    <h1 id="lvlTitle">Level 1: het besneeuwde bos</h1>
+  </header>
+
+  <div class="screen" id="screen">
+    <canvas id="game" width="256" height="144" tabindex="0" aria-label="Het spel"></canvas>
+    <div class="dlg empty" id="dlg"><canvas id="dP" width="128" height="128"></canvas><div id="dT"></div></div>
+    <button id="bSkip" hidden style="position:absolute;top:10px;right:10px;z-index:5;line-height:1.2;font-size:.95rem;padding:6px 12px;background:rgba(21,24,50,.75)">Overslaan (Esc)</button>
+    <div class="overlay menu" id="ovStart">
+      <canvas id="mBg" width="640" height="400" aria-hidden="true"></canvas>
+      <div class="mView" id="mSplash">
+        <h2 class="mTitle">Kersthelden</h2>
+        <p class="mSub">Een Salaetskes-avontuur</p>
+        <button class="bigStart" id="bSplash"><span class="bsStar" aria-hidden="true">&#9733;</span><b>Start</b><span class="bsStar" aria-hidden="true">&#9733;</span></button>
+        <p class="mHint">Zet het geluid aan &#127925;</p>
+      </div>
+      <div class="mView" id="mMain" hidden>
+        <h2 class="mTitle">Kersthelden</h2>
+        <p class="mSub">Een Salaetskes-avontuur</p>
+        <div class="tiles">
+          <button class="tile" id="bStart"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5.6 12.2 13.4 1.5-10 9.1 2.8 13.2L24 33.3 12.2 40l2.8-13.2-10-9.1 13.4-1.5z" fill="#f4cf5a"/></svg><b>Nieuw spel</b><span>Begin bij het verhaal</span></button>
+          <button class="tile" id="bChapters"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="10" height="30" rx="2" fill="#ff5fa2"/><rect x="19" y="9" width="10" height="30" rx="2" fill="#7fd1ff"/><rect x="31" y="9" width="10" height="30" rx="2" fill="#7ee08a"/></svg><b>Hoofdstukken</b><span>Kies zelf een level</span></button>
+        </div>
+      </div>
+      <div class="mView" id="mChap" hidden>
+        <h2 class="mTitle small">Hoofdstukken</h2>
+        <div class="tiles three">
+          <button class="tile ch" id="bCh1"><i>1</i><b>Het besneeuwde bos</b><span>Bevrijd Omi</span></button>
+          <button class="tile ch" id="bStart2"><i>2</i><b>Keuken en speelkamer</b><span>Bevrijd Vake</span></button>
+          <button class="tile ch" id="bStart3"><i>3</i><b>Zolder, daken, ijsgrot</b><span>De Kerst-Gremlin</span></button>
+        </div>
+        <div class="controls" style="justify-content:center"><button id="bBack">&larr; Terug</button><button id="bPlayIntro">Intro bekijken</button><button id="bPlayOutro">Outro bekijken</button></div>
+      </div>
+    </div>
+    <div class="overlay" id="ovPause" hidden>
+      <h2>Pauze</h2>
+      <div class="controls" style="justify-content:center;flex-direction:column"><button class="big" id="bResume">Verder spelen</button><button id="bMenu">Naar het hoofdmenu</button></div>
+    </div>
+    <div class="overlay" id="ovWin" hidden>
+      <h2 id="winT">Joepie!</h2>
+      <p id="winP"></p>
+      <div class="controls" style="justify-content:center"><button class="big" id="bNext">Naar level 2 (N)</button><button class="big" id="bAgain">Nog eens (R)</button></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="bFull">Volledig scherm</button>
+    <button id="bSound" aria-pressed="false">Geluid uit (M)</button>
+    <button id="bMusic" aria-pressed="false">Muziek uit (B)</button>
+    <button id="b3D" aria-pressed="true">3D uit</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Knoppen</h2>
+      <div class="keys">
+        <span><kbd>←</kbd> <kbd>→</kbd></span><span>lopen</span>
+        <span><kbd>Spatie</kbd></span><span>springen (lang drukken = hoger)</span>
+        <span><kbd>X</kbd></span><span>aanvallen (Robin: kort tikken = recht vooruit gooien, ingedrukt houden = mikken in een boog met <kbd>↑</kbd> <kbd>↓</kbd>)</span>
+        <span><kbd>Tab</kbd> of <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span><span>wisselen van held</span>
+        <span><kbd>Esc</kbd> of <kbd>P</kbd></span><span>pauze (verder spelen of terug naar het hoofdmenu)</span>
+        <span><kbd>R</kbd></span><span>opnieuw beginnen</span>
+        <span><kbd>Spatie</kbd> / <kbd>Esc</kbd></span><span>tijdens intro of outro: verder / overslaan</span>
+      </div>
+    </div>
+    <div class="card hero"><b>1 · Papa</b><span>Bezem: veegt kratten en vijanden weg. Sterk, maar springt niet hoog.</span>
+      <b>2 · Robin</b><span>Dubbel springen. Gooit sneeuwballen: kort tikken gooit recht vooruit, X ingedrukt houden gooit in een boog (raakt dingen hoog in de lucht).</span>
+      <b>3 · Conner</b><span>Dubbel springen en past door kleine gaatjes. Schiet Nerf-pijltjes.</span></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<div id="loadErr" hidden style="position:fixed;inset:auto 12px 12px 12px;padding:12px 14px;border-radius:10px;background:#3a1530;color:#fff;font:14px sans-serif;z-index:99"></div>
+<script>
+/* ===== Loader =====
+   The code lives in separate files (see README.md). Each bundle below is joined, in this order, into ONE script,
+   exactly as when everything was in this page, so the files share their variables.
+   To add a file: put it in the right place in the list. Order matters only for code that runs immediately. */
+const BUNDLES=[
+  {name:'3d',  open:'window.K3D=(function(){\n', close:'\n})();', files:["3d/1-world.js","3d/2-rooms.js","3d/3-engine.js"]},
+  {name:'game',open:'(function(){\n', close:'\n})();', files:[
+ "game/levels.js",
+ "game/art-pixel.js",
+ "game/core.js",
+ "game/bosses-omi-vake.js",
+ "game/level2-logic.js",
+ "game/art-flat.js",
+ "game/level2-art.js",
+ "game/level3.js",
+ "game/gremlin-fight-tweaks.js",
+ "game/audio.js",
+ "game/dialogue.js",
+ "game/cutscenes.js",
+ "game/menu.js",
+ "game/touch.js",
+ "game/extras.js",
+ "game/hook-3d.js"
+]}
+];
+(async function(){
+  const texts=await Promise.all(BUNDLES.map(b=>Promise.all(b.files.map(f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(f+' ('+r.status+')');return r.text()})))));
+  /* inline scripts are the normal way; if the page refuses them, use blob URLs instead */
+  const probe=document.createElement('script');probe.text='window.__kbInline=true;';document.body.appendChild(probe);
+  for(let i=0;i<BUNDLES.length;i++){const b=BUNDLES[i];
+    const code=b.open+texts[i].join('\n')+b.close+'\n//# sourceURL=bundle-'+b.name+'.js';
+    if(window.__kbInline){const s=document.createElement('script');s.text=code;document.body.appendChild(s)}
+    else await new Promise((res,rej)=>{const s=document.createElement('script');s.src=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+      s.onload=res;s.onerror=()=>rej(new Error(b.name+' kon niet laden'));document.body.appendChild(s)})}
+})().catch(e=>{const el=document.getElementById('loadErr');el.textContent='Het spel kon niet laden: '+e.message;el.hidden=false;console.error(e)});
+</script>
+</body></html>
