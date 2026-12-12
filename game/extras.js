@@ -83,8 +83,7 @@ function updTurkey(m){
 function drawTurkey(m){
   const f=m.dir,t=m.t,x=m.x,y=m.y-(m.jy||0);
   fE(m.x,GY+.5,14,1.8,'rgba(40,40,110,.2)');
-  G.save();G.translate(x,y);G.scale(f,1);
-  if(m.hit>0&&m.hit%6<3)G.globalAlpha=.55;
+  G.save();G.translate(x+(m.hit>0?Math.sin(m.hit*1.7)*Math.min(1.6,m.hit/8):0),y);G.scale(f,1); /* hit = quick wobble, not a see-through blink */
   const run=m.st==='run',fl=run?Math.sin(t*.9):Math.sin(t*.2)*.3,leg=run?Math.sin(t*.7)*3:0;
   /* tail feathers (behind) */
   [[-.9,'#8f4a1a'],[-.45,'#a85a20'],[0,'#c8873a'],[.45,'#a85a20']].forEach(([a,c])=>{G.save();G.translate(-9,-17);G.rotate(-1.1+a);fE(-9,0,9,3.2,c);G.restore()});
@@ -123,8 +122,7 @@ function drawWizard(m){
   if(!m.awake)return;
   const f=m.dir,t=m.t,x=m.x,y=m.y;
   fE(m.x,GY+.5,10,1.6,'rgba(10,10,30,.25)');
-  G.save();G.translate(x,y);G.scale(f,1);
-  if(m.hit>0&&m.hit%6<3)G.globalAlpha=.55;
+  G.save();G.translate(x+(m.hit>0?Math.sin(m.hit*1.7)*Math.min(1.6,m.hit/8):0),y);G.scale(f,1); /* hit = quick wobble, not a see-through blink */
   /* swirl of dust instead of legs */
   for(let i=0;i<5;i++){const a=t*.12+i*1.3,r=3+i*1.2;fC(Math.cos(a)*r*.9,-1+i*1.1+Math.sin(a)*.6,3.2-i*.4,i%2?'rgba(160,150,140,.8)':'rgba(190,182,174,.8)')}
   /* robe */

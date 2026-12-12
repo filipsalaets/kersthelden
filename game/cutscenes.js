@@ -177,9 +177,13 @@ function withRoomless(fn){const real=L;L=Object.assign({},real,{snowman:{alive:t
 
 /* --- engine --- */
 function playCut(id,done){audio();if(AC&&AC.state==='suspended')AC.resume();CUT={id,i:-1,f:0,done,shake:0};ovStart.hidden=true;ovWin.hidden=true;if(bSkip)bSkip.hidden=false;nextShot();cv.focus()}
+/* the fade to/from black is a plain black layer above everything (the 3D floor stands in front of the 2D picture, so a black rectangle drawn in 2D left a strip of the old scene visible) */
+let cutFadeEl=null;
+function cutFade(a){if(!cutFadeEl){cutFadeEl=document.createElement('div');cutFadeEl.style.cssText='position:absolute;background:#000;pointer-events:none;z-index:3;opacity:0';cv.parentNode.appendChild(cutFadeEl)}
+  const e=cutFadeEl;e.style.left=cv.offsetLeft+'px';e.style.top=cv.offsetTop+'px';e.style.width=cv.offsetWidth+'px';e.style.height=cv.offsetHeight+'px';e.style.opacity=a>0.004?a.toFixed(3):'0'}
 function clearSub(){dlg.classList.add('empty');dT.textContent=''}
 function nextShot(){const list=SHOTS[CUT.id];CUT.i++;CUT.f=0;CUT.fired=0;CUT.cl=0;clearSub();if(CUT.i>=list.length){endCut();return}const sh=list[CUT.i];if(sh.init)sh.init();cm.want=sh.music;CUT.fade=1}
-function endCut(){const d=CUT.done;CUT=null;cm.want=null;if(cPl){musicStop(cPl,.4);cPl=null}if(CMU)CMU.gain.setTargetAtTime(0,AC.currentTime,.15);if(bSkip)bSkip.hidden=true;shown='__x';showDlg(null);if(d)d()}
+function endCut(){const d=CUT.done;CUT=null;cutFade(0);cm.want=null;if(cPl){musicStop(cPl,.4);cPl=null}if(CMU)CMU.gain.setTargetAtTime(0,AC.currentTime,.15);if(bSkip)bSkip.hidden=true;shown='__x';showDlg(null);if(d)d()}
 function skipCut(){if(!CUT)return;snd('click');endCut()}
 function cutUpdate(){P.t++;const sh=SHOTS[CUT.id][CUT.i];if(CUT.hold!=null&&CUT.f>=CUT.hold*60)return;CUT.f++;const s=CUT.f/60;if(CUT.shake>0)CUT.shake--;
   const ev=sh.ev.slice().sort((a,b)=>a[0]-b[0]);while(CUT&&CUT.fired<ev.length&&s>=ev[CUT.fired][0]){ev[CUT.fired][1]();CUT.fired++}
@@ -189,8 +193,7 @@ function cutDraw(){const sh=SHOTS[CUT.id][CUT.i];G=cx;cx.setTransform(SC,0,0,SC,
   CUT.b3=b?Object.assign({},b,{sh:[]}):null;
   if(CUT.b3)cx.clearRect(0,0,VW,VH);else{cx.fillStyle='#000';cx.fillRect(0,0,VW,VH)}
   const sk=CUT.shake*.25;cx.save();cx.translate((Math.random()-.5)*sk,(Math.random()-.5)*sk);sh.draw(CUT.f,CUT.f/60);cx.restore();
-  const fd=Math.max(0,1-CUT.f/20);if(fd>0){cx.fillStyle=`rgba(0,0,0,${fd})`;cx.fillRect(0,0,VW,VH)}
-  const left=sh.dur-CUT.f/60;if(left<.3){cx.fillStyle=`rgba(0,0,0,${1-left/.3})`;cx.fillRect(0,0,VW,VH)}
+  const fd=Math.max(0,1-CUT.f/20),left=sh.dur-CUT.f/60;cutFade(Math.max(fd,left<.3?1-left/.3:0));
   const list=SHOTS[CUT.id];list.forEach((_,i)=>fC(VW/2-(list.length-1)*3+i*6,VH-5,1.2,i===CUT.i?'#f4cf5a':'rgba(255,255,255,.35)'));
   G.save();G.font='500 4.5px Fredoka, sans-serif';G.textAlign='right';G.fillStyle='rgba(255,255,255,.55)';G.restore()}
 
