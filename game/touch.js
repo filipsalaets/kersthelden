@@ -83,6 +83,12 @@
     requestAnimationFrame(tick)}
   requestAnimationFrame(tick);
 
+  /* held upright on a touch device: pause (the "turn your device" screen covers the game) and try to lock landscape */
+  const upright=matchMedia('(orientation:portrait) and (pointer:coarse)');
+  const onTurn=()=>{if(upright.matches)try{pause()}catch(_){}};
+  upright.addEventListener?upright.addEventListener('change',onTurn):upright.addListener(onTurn);
+  document.addEventListener('pointerdown',()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(_){}},{once:true});
+
   /* full screen: iPad Safari needs the webkit name; try to lock landscape where allowed */
   document.getElementById('bFull').onclick=()=>{const el=scr;
     const fs=el.requestFullscreen||el.webkitRequestFullscreen;
