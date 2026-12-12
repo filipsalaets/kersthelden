@@ -67,7 +67,7 @@ function drawGrem(){if(!L.arena)return;const g=L.grem,sx=gremFace(),t=P.t,ph=g.p
   const o={t,ex:g.free?'happy':null,cry:ph==='cry',sit:ph==='cry',cookie:!g.free&&ph!=='cry'&&!(ph==='refill'&&g.t<20),armR:0,tilt:0};
   if(g.throwT>0)o.armR=-1.6+(14-g.throwT)/14*2.2;
   if(g.free)o.armR=-2.4+Math.sin(t*.2)*.2;
-  if(g.hit>0&&g.hit%6<3)G.globalAlpha=.6;gremAt(g.x,GY+.4,sx,o);G.globalAlpha=1;
+  gremAt(g.x+(g.hit>0?Math.sin(g.hit*1.7)*Math.min(1.6,g.hit/8):0),GY+.4,sx,o); /* hit = a quick wobble (it used to blink semi-transparent) */
   if(!g.free)for(let i=0;i<g.hp;i++)heart(g.x-6+i*6,GY-74,.9,ph==='cry'?'#ff4d4d':'#7cb555')}
 function drawL3Ledge(s){fR(s.x,s.y,s.w,s.h,2,'rgba(170,220,245,.95)');fR(s.x,s.y,s.w,1.6,1,'#e8f8ff');for(let i=s.x+3;i<s.x+s.w-2;i+=6)fPl([i,s.y+s.h,i+3,s.y+s.h,i+1.5,s.y+s.h+2.6],'#cfeefc')}
 
