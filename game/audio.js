@@ -23,7 +23,7 @@ function jingle(dl){for(let i=0;i<6;i++)bell(2600+Math.random()*1800,.06,(dl||0)
 const SB={},MS={},SG={snow:.3,wood:.35,ice:.35,crunch:.6,click:.5,tv:.4,pff:.8,hitdad:.85,hitrobin:.85,hitconner:.85,vakeknees:.8,vakesnore:1,omihit:.8,wizard:1.5,snowman:1,appear:.9,turkey:.6,cookie:.8,present:.9,hitvake:.85,runsnow:.5,runice:.5,pff:.7,win:.8,look:.85};
 const NOVARY={sw:1,present:1,win:1,sparkle:1}; /* these always play at exactly the same pitch */
 const MG={omi:1.6,vake:1.6,boss:1.6,intro:1}; /* per-track loudness boost: the boss fights are a bit louder than the levels */
-const SFX_FILES={jump:1,hit:1,splat:1,bonk:1,boom:1,ding:1,sw:1,coin:1,win:1,pew:1,throw:1,swoosh:1,click:1,gate:1,look:1,tv:1,door:1,pff:1,crash:1,crunch:1,hitdad:1,hitrobin:1,hitconner:1,sparkle:1,jar:1,snowman:1,wizard:1,vakeknees:1,vakesnore:1,omihit:1,present:1,hitvake:1,defeat:1,appear:1,runsnow:1,runice:1,turkey:1,cookie:3,snow:3,wood:3,ice:3};
+const SFX_FILES={jump:1,hit:1,splat:1,bonk:1,boom:1,ding:1,sw:1,coin:1,win:1,pew:1,throw:1,swoosh:1,click:1,gate:1,look:1,tv:1,door:1,pff:1,crash:1,crunch:1,hitdad:1,hitrobin:1,hitconner:1,sparkle:1,candy:1,jar:1,snowman:1,wizard:1,vakeknees:1,vakesnore:1,omihit:1,present:1,hitvake:1,defeat:1,appear:1,runsnow:1,runice:1,turkey:1,cookie:3,snow:3,wood:3,ice:3};
 const MUSIC_FILES=['l1','l2','l3','boss','omi','vake','ending','intro','menu'];
 const MUSIC_VOL=.55; /* how loud the music is next to the effects: lower = quieter music */
 const MSTATE={};let MLOOPS={};
@@ -66,6 +66,7 @@ function snd(t){if(muted||SILENT[t])return;const A=audio();if(!A)return;if(COOL[
     case 'ding':case 'sparkle':case 'jar':bell(1318,.3,0,1.2);bell(1976,.12,.06,1);jingle(.05);break;
     case 'sw':[784,988,1175].forEach((f,i)=>bell(f,.16,i*.045,.4));break;
     case 'coin':bell(988,.22,0,.5);bell(1319,.25,.08,.7);break;
+    case 'candy':bell(1175,.22,0,.5);bell(1568,.22,.08,.6);bell(2093,.2,.16,.7);break;
     case 'win':[523,659,784,1047].forEach((f,i)=>bell(f,.26,i*.12,1.2));jingle(.5);bell(1568,.22,.62,1.6);break;
     case 'pew':noise(.26,.28,'bandpass',3200,700,3);tone('sawtooth',900,300,.14,.06);break;
     case 'throw':noise(.18,.28,'bandpass',600,1900,2);break;
@@ -137,7 +138,7 @@ addEventListener('pointerdown',()=>{const A=audio();if(A&&A.state==='suspended')
 addEventListener('keydown',()=>{const A=audio();if(A&&A.state==='suspended')A.resume()},{once:false});
 
 /* captions live in their own bar under the picture */
-const HELP='← → lopen · Spatie springen · X aanvallen · Tab wisselen van held';
+const HELP='';
 function signIcon(c){c.clearRect(0,0,128,128);c.fillStyle='#5c3820';c.fillRect(60,64,8,44);c.fillStyle='#b07a3c';c.beginPath();c.roundRect(26,30,76,40,8);c.fill();
   c.fillStyle='#6b4426';c.fillRect(40,44,48,5);c.fillRect(40,55,34,5)}
 function showDlg(m){const key=m?(m.hero||'')+(m.ex||'')+m.txt:'';if(key===shown&&dT.textContent)return;shown=key;dlg.hidden=false;const c=dP.getContext('2d');dP.hidden=false;

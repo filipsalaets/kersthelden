@@ -191,7 +191,7 @@ function cutDraw(){const sh=SHOTS[CUT.id][CUT.i];G=cx;cx.setTransform(SC,0,0,SC,
   const fd=Math.max(0,1-CUT.f/20);if(fd>0){cx.fillStyle=`rgba(0,0,0,${fd})`;cx.fillRect(0,0,VW,VH)}
   const left=sh.dur-CUT.f/60;if(left<.3){cx.fillStyle=`rgba(0,0,0,${1-left/.3})`;cx.fillRect(0,0,VW,VH)}
   const list=SHOTS[CUT.id];list.forEach((_,i)=>fC(VW/2-(list.length-1)*3+i*6,VH-5,1.2,i===CUT.i?'#f4cf5a':'rgba(255,255,255,.35)'));
-  G.save();G.font='500 4.5px Fredoka, sans-serif';G.textAlign='right';G.fillStyle='rgba(255,255,255,.55)';G.fillText('spatie: verder  ·  esc: overslaan',VW-5,VH-3.5);G.restore()}
+  G.save();G.font='500 4.5px Fredoka, sans-serif';G.textAlign='right';G.fillStyle='rgba(255,255,255,.55)';G.restore()}
 
 /* hook into the game */
 const _update=update,_draw=draw,_start=start,_win=win;

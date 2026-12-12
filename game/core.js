@@ -151,7 +151,7 @@ function update(force){if(window.__pause&&!force)return;P.t++;if(!started||won)r
   L.bells.forEach(b=>{if(b.swing>0)b.swing--});
   if(L.bridge>0&&L.bridge<30){L.bridge++;if(L.bridge===30){const br=L.solids.find(o=>o.k==='bridge');br.gone=false;P.shake=8;snd('bonk');burst(br.x+br.w/2,GY,'#ffffff',16)}}
   // checkpoints
-  L.checks.forEach((x,i)=>{if(i>P.check&&P.x>=x){P.check=i;snd('coin');float(x-14,GY-40,'ZUURSTOKJE!','#ffffff')}});
+  L.checks.forEach((x,i)=>{if(i>P.check&&P.x>=x){P.check=i;snd('candy');float(x-14,GY-40,'ZUURSTOKJE!','#ffffff')}});
   // present
   if(L.present.alive&&bossFree()&&bossT()>120&&overlap(box(),L.present))win();
   L.parts=L.parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.gr;return --p.a>0});
